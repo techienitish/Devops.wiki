@@ -1,0 +1,28 @@
+## Delete unused Namespaces. 
+
+***
+
+**Step1:** switch to the certain cluster
+kubectl config use-context  <cluster-name>
+
+**Step2:** switch to the specific namespace
+kubectl config set-context --current --namespace <namespace-name>
+
+**Step3:** check whether there are any releases in helm2, if exists delete the releases in helm2
+helm list --namespace <namespace-name> 
+helm delete <release-name> --purge
+
+**Step4:** check whether any releases exists in helm3, if exists delete the releases in helm3 too
+helm3 list
+
+helm3 delete <release-name>
+
+**step5:** check whether ingress exists, if exists delete ingress object
+
+kubectl get ingress
+
+kubectl delete ingress <ingress-name>
+
+**step6:** delete the namespace
+
+kubectl delete ns <namespace-name>
