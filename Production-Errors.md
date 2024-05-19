@@ -1,4 +1,4 @@
-**1 kubernetes-readiness-probe-failed-error**
+**1 # kubernetes-readiness-probe-failed-error**
 Error --> 'Readiness probe failed: Get http://172.17.0.6:3003/: dial tcp 172.17.0.6:3003: getsockopt: connection refused'.
 
 Solution 1 👍 
