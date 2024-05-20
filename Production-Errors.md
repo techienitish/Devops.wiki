@@ -7,3 +7,5 @@ For anyone else here, if using helm to manage your deployments, you need to set 
 
 readinessProbe failure - k8s will not route traffic to pod;
 livenessProbe failure - k8s will restart the pod
+
+![image](https://github.com/techienitish/Devops/assets/31744247/b395ab9a-77e4-49ab-bbbd-31ac80a97af5)
