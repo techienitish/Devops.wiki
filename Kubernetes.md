@@ -34,8 +34,7 @@ StatefulSets enable us to deploy stateful applications and clustered application
  
  Scale + Rollback + Update + Pause + Resume the Deployment.
 
-
-# Create Deployment
+ Create Deployment
 kubectl create deployment <Deplyment-Name> --image=<Container-Image>
 kubectl create deployment my-first-deployment --image=stacksimplify/kubenginx:1.0.0 
 
