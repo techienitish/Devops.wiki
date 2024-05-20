@@ -5,10 +5,10 @@ Pod anti-affinity rules
 Stateless applications **don’t “store” data**. On the other hand, stateful applications **require backing storage**
 
 **StatefulSets** provides two stable unique identities to each pod. 
-1 **the Network Identity** enables us to assign the same DNS name to the pod regardless of the number of restarts. The IP addresses might still be different.
+1 **The Network Identity** enables us to assign the same DNS name to the pod regardless of the number of restarts. The IP addresses might still be different.
 2 the **Storage Identity** remains the same.
 
-Every replica of a stateful set will have its own state, and each of the pods will be creating its own PVC(Persistent Volume Claim). So a StatefulSet with 3 replicas will create 3 pods, each having its own Volume, so total 3 PVCs. 
+Every replica of a stateful set will have its own state, and each of the pods will be creating its own PVC(Persistent Volume Claim). So a StatefulSet with 3 replicas will create 3 pods, each having its own Volume, so a total 3 PVCs. 
 
 
 kubectl apply -f service.yaml
@@ -29,3 +29,41 @@ Deleting and/or scaling a StatefulSet down will not delete the volumes associate
 
 StatefulSets enable us to deploy stateful applications and clustered applications. They save data to persistent storage, such as Compute Engine persistent disks. They are suitable for deploying Kafka, MySQL, Redis, ZooKeeper, and other applications (needing unique, persistent identities and stable hostnames).
 
+**Deployments**
+ Create a Deployment to Rollout ReplicaSet.
+ 
+ Scale + Rollback + Update + Pause + Resume the Deployment.
+
+
+# Create Deployment
+kubectl create deployment <Deplyment-Name> --image=<Container-Image>
+kubectl create deployment my-first-deployment --image=stacksimplify/kubenginx:1.0.0 
+
+# Verify Deployment
+kubectl get deployments
+kubectl get deploy 
+
+# Describe Deployment
+kubectl describe deployment <deployment-name>
+kubectl describe deployment my-first-deployment
+
+# Verify ReplicaSet
+kubectl get rs
+
+# Verify Pod
+kubectl get pod
+
+# Scale Up the Deployment
+kubectl scale --replicas=20 deployment/<Deployment-Name>
+kubectl scale --replicas=20 deployment/my-first-deployment 
+
+# Verify Deployment
+kubectl get deploy
+
+
+
+
+
+# Scale Down the Deployment
+kubectl scale --replicas=10 deployment/my-first-deployment 
+kubectl get deploy
