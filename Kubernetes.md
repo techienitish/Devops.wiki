@@ -38,31 +38,28 @@ StatefulSets enable us to deploy stateful applications and clustered application
 kubectl create deployment <Deplyment-Name> --image=<Container-Image>
 kubectl create deployment my-first-deployment --image=stacksimplify/kubenginx:1.0.0 
 
-# Verify Deployment
+Verify Deployment
 kubectl get deployments
 kubectl get deploy 
 
-# Describe Deployment
+Describe Deployment
 kubectl describe deployment <deployment-name>
 kubectl describe deployment my-first-deployment
 
-# Verify ReplicaSet
+Verify ReplicaSet
 kubectl get rs
 
-# Verify Pod
+Verify Pod
 kubectl get pod
 
-# Scale Up the Deployment
+Scale Up the Deployment
 kubectl scale --replicas=20 deployment/<Deployment-Name>
 kubectl scale --replicas=20 deployment/my-first-deployment 
 
-# Verify Deployment
+Verify Deployment
 kubectl get deploy
 
 
-
-
-
-# Scale Down the Deployment
+Scale Down the Deployment
 kubectl scale --replicas=10 deployment/my-first-deployment 
 kubectl get deploy
