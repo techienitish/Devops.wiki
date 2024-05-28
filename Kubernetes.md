@@ -63,3 +63,19 @@ kubectl get deploy
 Scale Down the Deployment
 kubectl scale --replicas=10 deployment/my-first-deployment 
 kubectl get deploy
+
+
+
+In Kubernetes, there are several **deployment strategies** you can employ to manage the rollout and updates of your applications:
+
+1. Rolling Update: This is the default deployment strategy in Kubernetes. In a rolling update, Kubernetes gradually replaces instances of the old version with instances of the new version, ensuring that a certain number of instances are available at all times. This strategy minimizes downtime and allows for a smooth transition between versions. 
+
+2. Recreate: In this strategy, Kubernetes terminates all instances of the old version of your application and creates new instances with the updated version. This approach leads to downtime during the deployment process because the old version is taken down before the new version is brought up.
+
+3. Blue/Green Deployment: This strategy involves maintaining two identical environments, one referred to as "blue" (the production environment) and the other as "green" (the new version of the application). A load balancer in the form of the service selector object is used to direct the traffic to the new application (green) instead of the old one when it has been tested and verified. This approach also allows for zero-downtime deployments and easy rollback if issues arise.
+
+4. Canary Deployment: It is similar to blue-green deployment but involves gradually shifting traffic from the old version to the new version instead of switching all traffic at once. A small subset of users, often referred to as "canaries," are directed to the new version while the majority of users remain on the old version. This allows you to test the new version in production with a limited audience before rolling it out to everyone.
+
+5. A/B Testing: A/B Testing involves deploying multiple versions of an application and directing different subsets of users or traffic to each version. This strategy allows for a direct comparison of the performance and user experience between different versions. A/B testing is beneficial for making data-driven decisions about which version performs better based on user feedback and metrics.
+
+6. Ramped Slow Rollout: The Ramped Slow Rollout strategy gradually ramps up the new version of an application by gradually increasing the percentage of traffic it receives. This approach allows for early detection of issues and provides a controlled way to monitor the performance of the new version. Ramped slow rollouts are beneficial for applications that require careful monitoring and verification before fully rolling out the update.
