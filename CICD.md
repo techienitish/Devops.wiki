@@ -19,4 +19,8 @@ Deployment Strategy
                   **Container based runners** are cleaner and consistent approach as it retains the clean slate of the image each time you run the jobs.
 
 
-* Deployment Strategy :  
+* Deployment Strategy :  In short, a deployment strategy measns how an application or other product should be released live into production
+
+                  Blue - green deployment
+                  Canary Dep
+                  Rolling Updates
