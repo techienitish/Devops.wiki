@@ -79,3 +79,28 @@ In Kubernetes, there are several **deployment strategies** you can employ to man
 5. A/B Testing: A/B Testing involves deploying multiple versions of an application and directing different subsets of users or traffic to each version. This strategy allows for a direct comparison of the performance and user experience between different versions. A/B testing is beneficial for making data-driven decisions about which version performs better based on user feedback and metrics.
 
 6. Ramped Slow Rollout: The Ramped Slow Rollout strategy gradually ramps up the new version of an application by gradually increasing the percentage of traffic it receives. This approach allows for early detection of issues and provides a controlled way to monitor the performance of the new version. Ramped slow rollouts are beneficial for applications that require careful monitoring and verification before fully rolling out the update.
+
+
+
+
+
+### **The Kubernetes Node Eviction**
+
+Incident:
+A Kubernetes node in the cluster was evicted due to memory pressure, causing disruption in running applications.
+
+What Happened Next:
+Several critical pods were disrupted when the node was evicted, and since the Horizontal Pod Autoscaler (HPA) was misconfigured, the application couldn’t recover quickly enough, causing degradation.
+
+Root Cause:
+ 1. Insufficient Node Memory Allocation: The node had been allocated insufficient memory to handle the workloads running, leading to memory pressure.
+ 2. Misconfigured HPA: The HPA was not set up to scale efficiently under load, and it didn’t react quickly enough to relieve resource pressure.
+ 3. No Pod Disruption Budgets (PDB): There were no Pod Disruption Budgets (PDBs) defined for critical pods, which meant that the eviction process did not respect the desired number of available replicas.
+
+Fix:
+ 1. Resize Nodes: Increased the memory capacity of the affected Kubernetes node and added additional nodes to the cluster for better resource allocation.
+ 2. Tune HPA Parameters: Recalibrated the HPA settings to respond quicker to increased loads, ensuring pods scale automatically based on demand.
+ 3. Implement PDBs: Defined PDBs for critical services to ensure that evictions don’t disrupt production workloads beyond acceptable limits.
+
+Takeaway:
+Proper resource allocation, fine-tuned HPA settings, and PDBs are necessary to prevent disruption in Kubernetes-based systems under heavy load.
