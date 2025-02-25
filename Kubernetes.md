@@ -104,3 +104,10 @@ Fix:
 
 Takeaway:
 Proper resource allocation, fine-tuned HPA settings, and PDBs are necessary to prevent disruption in Kubernetes-based systems under heavy load.
+
+
+
+
+
+
+![image](https://github.com/user-attachments/assets/602f2271-8b54-493c-b722-89824499b182)
