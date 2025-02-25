@@ -43,4 +43,44 @@ l
 
 15. Scenario: Your team is experiencing deployment failures in production. How would you implement a rollback strategy using AWS services?
 
-Answers are posted in our Devops community . 
+KUBERNETES:-Most asked Scenario Based Interview Questions 💫
+
+1. Scenario: You are deploying a new application to Kubernetes and need to decide how to expose the service externally. What type of service should you use to expose the application to the internet?
+
+
+2. Scenario: Your application is experiencing high traffic, and some pods are crashing due to resource exhaustion. How can you ensure that pods scale automatically based on CPU usage?
+
+
+3. Scenario: You are deploying a multi-container pod that needs to share data between containers. How would you share persistent data between these containers?
+
+
+4. Scenario: You want to restrict certain pods from consuming too many resources in your cluster. How would you enforce resource limits at the namespace level?
+
+
+5. Scenario: You’ve deployed an application, but it's failing due to a missing configuration file. How can you inject configuration settings into your Kubernetes pods?
+
+6. Scenario: Your cluster has multiple nodes, but you want a specific pod to always run on a certain node due to hardware requirements. How can you ensure this?
+
+
+7. Scenario: After deploying a new version of your application, users are experiencing downtime during the update. How would you ensure zero downtime during future updates?
+
+
+8. Scenario: Your application requires access to a database, but the database credentials must be securely passed to the application pods. How would you handle this?
+
+
+9. Scenario: You’re tasked with creating a new Kubernetes cluster, but your team is unsure how to handle external DNS routing. How would you expose services using a custom domain?
+
+
+10. Scenario: Your team is experiencing issues with a pod that frequently crashes. You suspect it’s due to a misconfiguration. How would you troubleshoot this?
+
+
+11. Scenario: You need to ensure that your pod can only be scheduled on nodes that have certain resource constraints. How would you achieve this?
+
+
+12. Scenario: One of your team members accidentally deleted a production deployment, causing downtime. How can you prevent accidental deletion of critical resources?
+
+
+13. Scenario: You want to ensure your pods are always ready before they start receiving traffic. How can you configure Kubernetes to handle this?
+
+
+14. Scenario: You need to perform maintenance on a node without causing downtime for applications running on it. How would you safely drain the node?
