@@ -139,3 +139,32 @@ AWS ALB and Azure Application Gateway for cloud-native solutions
 
 ![image](https://github.com/user-attachments/assets/d78e9cd1-f92d-4adf-8b8a-49497fe8bb54)
 
+
+
+
+🚀 Optimizing Resource Allocation in Kubernetes with Requests and Limits! 🚀
+In Kubernetes, managing CPU and memory allocation is crucial for keeping applications performant and costs under control. This is where resource requests and limits in Pod specs come in! 
+
+🎛️What Are Resource Requests and Limits?
+
+Requests: The minimum amount of CPU and memory a container requires to run smoothly. By setting requests, you ensure that the Kubernetes scheduler allocates enough resources for your container to start and run reliably.
+
+Limits: The maximum CPU and memory a container can use. Limits prevent a single container from monopolizing resources on a node, ensuring fair usage across all workloads.
+
+NOTE: 
+if a container requires more CPU or memory than its limit, it will run into issues, potentially crashing or getting throttled.
+Here’s what happens:
+
+1. CPU Limit
+If a container needs more CPU than its specified limit, it won't crash; instead, it will be throttled.
+Kubernetes restricts it from using more CPU than the limit, so the application might slow down, but it won’t be terminated.
+
+2. Memory Limit
+
+If a container exceeds its memory limit, Kubernetes terminates the container with an "Out of Memory" (OOM) error.
+Unlike CPU, memory can’t be throttled, so the container has to be killed if it tries to use more memory than allowed. The container may restart based on the Pod's restart policy, but repeated restarts can lead to downtime and performance issues.
+
+How to Avoid Crashes Due to Resource Limits
+Monitor Usage: Use tools like Prometheus and Grafana to monitor CPU and memory usage.
+Right-Sizing: Set realistic requests and limits based on actual usage data to avoid unnecessary throttling or OOM kills.
+Adjust Limits Dynamically: Use tools like the Kubernetes Vertical Pod Autoscaler (VPA) to adjust resource limits based on load.
