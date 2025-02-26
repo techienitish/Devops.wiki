@@ -1,4 +1,0 @@
-We require three cli for eks. 
-# AWS CLI
-# Kubectl
-# eksctl
