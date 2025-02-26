@@ -50,3 +50,9 @@ The load balancer will decrypt incoming traffic to read each message's headers a
 Client Connectivity ->
 
 User -> Route53 (DNS -> Response - CNAME -> Load Balancer IP)
+
+### Algorithm of ALB:
+
+* Round Robin request routing
+* Least Outstanding request routing
+* Routes per HTTP request
