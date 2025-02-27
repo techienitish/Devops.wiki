@@ -39,3 +39,27 @@
 ### 38. Do you use the same AWS account for all environments?
 ### 39. Do you have separate Jenkins servers for each environment?
 ### 40. Where do you write and save your Lambda function code?
+
+
+
+
+1️⃣ How do you troubleshoot high latency in an AWS application hosted on EC2 behind an ALB?
+✅ Answer:
+Check ALB metrics (RequestCount, TargetResponseTime).
+Review EC2 instance health (CPU, Memory, Disk IO).
+Analyze CloudWatch logs for latency spikes.
+Enable AWS X-Ray to trace application requests.
+Scale out using Auto Scaling if load is high.
+2️⃣ Your Terraform state file is lost, and you have no backup. What do you do?
+✅ Answer:
+Check if the state is stored in S3 with versioning enabled.
+Run terraform refresh to recreate state (if resources exist).
+Use terraform import to manually import resources.
+Reconstruct resources using terraform show (if the last plan was applied).
+3️⃣ How would you enforce security best practices for S3 buckets in a multi-account AWS environment?
+✅ Answer:
+Block public access at the organization level.
+Enforce encryption (SSE-S3, SSE-KMS).
+Use IAM policies and bucket policies with least privilege.
+Enable AWS Config & Security Hub to detect misconfigurations.
+Require MFA Delete for critical buckets.
