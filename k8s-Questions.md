@@ -280,3 +280,27 @@ Check the CNI plugin (Calico, Flannel, Cilium) logs for any failures.
 Use tcpdump or wireshark on the node to inspect dropped packets.
 Enable Kubernetes Debugging with ephemeral containers (kubectl debug).
 💡 Pro Tip: Always have etcd backups, proper monitoring (Prometheus, Grafana), and logging (ELK, Loki, Fluentd) in place for real-world troubleshooting!
+
+
+
+
+1️⃣ A Pod is stuck in "CrashLoopBackOff." How do you debug it?
+✅ Answer:
+Check logs with kubectl logs <pod-name> -n <namespace>.
+Describe the pod: kubectl describe pod <pod-name>.
+Investigate OOMKilled (Out of Memory) or FailedLivenessProbe issues.
+Run kubectl get events --sort-by=.metadata.creationTimestamp for errors.
+Exec into the pod (kubectl exec -it <pod-name> -- /bin/sh) for manual debugging.
+2️⃣ How does Kubernetes handle network communication between pods?
+✅ Answer:
+Every pod gets a unique IP (from the CNI plugin).
+Pods communicate without NAT using a flat network model.
+Services expose pods internally (ClusterIP) or externally (NodePort, LoadBalancer).
+Network policies control pod-to-pod traffic.
+For cross-cluster communication, use Ingress or service mesh (Istio, Linkerd).
+3️⃣ How would you roll back a failed deployment in Kubernetes?
+✅ Answer:
+Find the previous version: kubectl rollout history deployment <deployment-name>.
+Roll back: kubectl rollout undo deployment <deployment-name> --to-revision=<revision-number>.
+Check rollout status: kubectl rollout status deployment <deployment-name>.
+Ensure new pods are healthy before confirming the rollback.
