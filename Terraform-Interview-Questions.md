@@ -41,3 +41,4 @@
 
 ### 10. A recent Terraform deployment introduced a misconfiguration, causing downtime. How would you roll back to a previous stable state while maintaining state consistency?
 
+ In Terraform you create Ec2 instance 1 then you want to create 10 instance how do create
