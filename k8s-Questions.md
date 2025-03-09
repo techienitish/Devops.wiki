@@ -1,5 +1,24 @@
 # 🔥 SCENARIO BASED INTERVIEW QUESTIONS FOR KUBERNETES TROUBLESHOOTING 🔥
 
+Scenario 1:
+You have a high-traffic application that requires low-latency communication between its microservices.
+How can you use Affinity rules to ensure that certain services are placed on the same node?
+
+Scenario 2:
+A specific node in your Kubernetes cluster goes down, affecting all pods of a critical service.
+What Anti-Affinity rules could you have implemented to avoid this situation?
+
+Scenario 3:
+You want to ensure that pods labeled app: database are only scheduled on nodes with SSD storage.
+How would you implement Node Affinity to achieve this?
+
+Scenario 4:
+Your Kubernetes cluster spans across multiple availability zones, and you want to make sure pods of the same service are not placed in the same zone.
+Which Anti-Affinity rule would you apply to ensure resilience in case of zone failure?
+
+Scenario 5:
+The nodes in your cluster are tagged with different locations. You need to prioritize scheduling on nodes located in us-west.
+How can you use weighted Preferred Node Affinity to prioritize this?
 
 I came across several scenario-based Kubernetes interview questions that I’d like to share with you all.
 
