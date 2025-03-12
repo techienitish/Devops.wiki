@@ -1,3 +1,14 @@
+Control plane failure:
+
+Worker Node failure:
+k get nodes
+k describe node node-name
+check for cpu memory & disk 
+service kubectl status
+sudo journalctl -u kubelet
+check kubelet certificate, ensure they are issued by right CA.
+
+
 Pod disruption budgets
 Pod anti-affinity rules
 
