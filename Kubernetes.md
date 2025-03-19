@@ -179,3 +179,21 @@ How to Avoid Crashes Due to Resource Limits
 Monitor Usage: Use tools like Prometheus and Grafana to monitor CPU and memory usage.
 Right-Sizing: Set realistic requests and limits based on actual usage data to avoid unnecessary throttling or OOM kills.
 Adjust Limits Dynamically: Use tools like the Kubernetes Vertical Pod Autoscaler (VPA) to adjust resource limits based on load.
+
+
+
+
+Kubernetes Blind Spots I Missed the First Time
+
+
+
+- Zombie pods caused resource leaks
+- Stale CRDs caused operator failures
+- Dangling volumes caused hidden storage costs
+- Namespace collision caused deployment conflicts
+- Helm chart drifts caused unpredictable deployments
+- Unbound PVCs caused hidden resource consumption
+- Expired node certificates caused sudden node isolation
+- Cluster role bindings excessive caused permission issues
+- Job completions unattended caused orphaned resources
+- Etcd defragmentation ignored caused performance degradation
