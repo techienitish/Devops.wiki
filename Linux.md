@@ -74,3 +74,9 @@ Linux Basic:-
 * What is DHCP ?
 * What is Kickstart file ?
 * What is NTP Server ? How to configure NTP ?
+Write a shell script to check the permissions of a specific directory for a special user.
+
+
+
+
+
