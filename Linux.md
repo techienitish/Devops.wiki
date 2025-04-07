@@ -78,5 +78,15 @@ Write a shell script to check the permissions of a specific directory for a spec
 
 
 
+Command to check which service is running on which port?
+sudo lsof -i :5000
+
+sudo netstat -tuln | grep :5000
+
+sudo ss -tuln | grep :5000
+
+sudo fuser 5000/tcp
+
+
 
 
